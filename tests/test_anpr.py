@@ -127,3 +127,9 @@ def test_video_end_to_end(tmp_path):
         f = np.clip(f + rng.normal(0, 3, f.shape), 0, 255).astype(np.uint8)
         got += [r.text for r in w.step(f, i / 10)[0]]
     assert got == [plain_text(LINES).replace("\n", " ")]
+
+
+def test_drop_nested_keeps_one_box_per_plate():
+    from anpr.detect import Box, drop_nested
+    outer, inner, other = Box(10, 10, 110, 60, .9), Box(50, 30, 105, 58, .5), Box(200, 10, 300, 60, .4)
+    assert drop_nested([inner, outer, other]) == [outer, other]
