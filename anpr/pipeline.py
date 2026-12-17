@@ -1,7 +1,7 @@
 """Camera frames in, gate decisions out."""
 from collections import Counter
 
-from .detect import Detector
+from .detect import Detector, drop_nested
 from .motion import MotionFinder
 from .reader import PlateReader
 
@@ -19,7 +19,7 @@ class Recogniser:
         self.plates, self.read = Detector(plate_model, conf), PlateReader(reader_model)
 
     def __call__(self, img):
-        return [(b, self.read(crop(img, b))) for b in self.plates(img)]
+        return [(b, self.read(crop(img, b))) for b in drop_nested(self.plates(img))]
 
 
 class Watcher:

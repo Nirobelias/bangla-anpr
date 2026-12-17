@@ -37,6 +37,16 @@ def nms(xyxy, score, thr):
     return keep
 
 
+def drop_nested(boxes, share=.6):
+    """Drop a box when most of it lies inside a stronger box (a plate found twice)."""
+    keep = []
+    for b in sorted(boxes, key=lambda q: -q.score):
+        area = max(1e-9, (b.x2 - b.x1) * (b.y2 - b.y1))
+        if all(max(0, min(b.x2, k.x2) - max(b.x1, k.x1)) * max(0, min(b.y2, k.y2) - max(b.y1, k.y1)) / area <= share for k in keep):
+            keep.append(b)
+    return keep
+
+
 def decode(out, conf=.4, iou=.4):
     """One network output (5 + nc, h, w) -> list of Box in network pixels."""
     sig = lambda z: 1 / (1 + np.exp(-z))
