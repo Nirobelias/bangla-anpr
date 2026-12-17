@@ -1,0 +1,11 @@
+numpy
+opencv-python-headless
+onnxruntime
+pillow
+openpyxl
+pytest
+# Only for training:
+# torch
+# onnx
+# Only for Google Sheets:
+# gspread
