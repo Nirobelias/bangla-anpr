@@ -1,0 +1,41 @@
+{
+  "note": "Generated images only. Not measured on real photographs.",
+  "detector": {
+    "images": 600,
+    "plates": 839,
+    "precision": 0.9878869448183042,
+    "recall": 0.8748510131108462,
+    "mean_iou": 0.8119628598915484,
+    "median_ms": 5.781560500054184
+  },
+  "reader": {
+    "printed, fonts seen in training": {
+      "plates": 400,
+      "whole_plate": 0.9875,
+      "token": 0.9985228951255539,
+      "median_ms": 3.563121500064881
+    },
+    "printed, new font": {
+      "plates": 400,
+      "whole_plate": 0.6175,
+      "token": 0.9467298017164841,
+      "median_ms": 3.5263664999547473
+    },
+    "handwriting style, fonts seen in training": {
+      "plates": 400,
+      "whole_plate": 0.83,
+      "token": 0.972073677956031,
+      "median_ms": 3.5312384993630985
+    },
+    "handwriting style, new font": {
+      "plates": 400,
+      "whole_plate": 0.7125,
+      "token": 0.9486799169385939,
+      "median_ms": 3.5203889997319493
+    }
+  },
+  "end_to_end": {
+    "plates": 286,
+    "read_correctly": 0.7132867132867133
+  }
+}
