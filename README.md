@@ -40,7 +40,7 @@ Measured on images not used in training (`python evaluate.py`, all numbers in [`
 | ...hand-painted style, fonts used in training | 83% |
 | ...hand-painted style, a font never seen | 71% |
 | Single characters read correctly, unseen fonts | 95% |
-| Scene in, correct text out (plates at least 90 px wide) | 71% |
+| Scene in, correct text out (plates at least 90 px wide) | 72% |
 | Time per image on one CPU core | about 6 ms to find, 4 ms to read |
 
 The drop on unseen fonts is the honest picture: the reader learned these fonts, not Bangla handwriting in general. Real plates and real handwriting will be harder still.

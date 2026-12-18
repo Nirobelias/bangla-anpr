@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 
 from anpr.charset import CLASSES, DIGITS, LETTERS
-from anpr.detect import Detector, iou_matrix
+from anpr.detect import Detector, drop_nested, iou_matrix
 from anpr.pipeline import Recogniser
 from anpr.reader import PlateReader, normalise
 from anpr.synth import GlyphBank, plate_sample, scene_sample
@@ -21,7 +21,7 @@ def plates(n=600):
     ious, ms = [], []
     for _ in range(n):
         img, gt, _ = scene_sample(bank, rng, (640, 512))
-        t = time.perf_counter(); found = det(img); ms.append((time.perf_counter() - t) * 1e3)
+        t = time.perf_counter(); found = drop_nested(det(img)); ms.append((time.perf_counter() - t) * 1e3)
         total += len(gt)
         free = set(range(len(gt)))
         for b in sorted(found, key=lambda b: -b.score):
